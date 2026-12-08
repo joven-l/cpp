@@ -44,7 +44,7 @@ int main(void)
 			std::cout << e.what() << std::endl;
 		}
 	}
-	// shortest span test
+	// shortest/longest span test
 	{
 		Span span(5);
 
@@ -53,6 +53,63 @@ int main(void)
 		span.addNumber(-1000);
 		std::cout << span.longestSpan() << '\n';
 		std::cout << span.shortestSpan() << '\n';
+	}
+	// span with <=1 elements test
+	{
+		Span span(5);
+		// 0 elements
+		try
+		{
+			std::cout << span.longestSpan() << '\n';
+		}
+		catch (std::exception & e)
+		{
+			std::cout << e.what() << std::endl;
+		}
+		try
+		{
+			std::cout << span.shortestSpan() << '\n';
+		}
+		catch (std::exception & e)
+		{
+			std::cout << e.what() << std::endl;
+		}
+		// 1 element
+		span.addNumber(1);
+		try
+		{
+			std::cout << span.longestSpan() << '\n';
+		}
+		catch (std::exception & e)
+		{
+			std::cout << e.what() << std::endl;
+		}
+		try
+		{
+			std::cout << span.shortestSpan() << '\n';
+		}
+		catch (std::exception & e)
+		{
+			std::cout << e.what() << std::endl;
+		}
+		// 2 elements
+		span.addNumber(1000);
+		try
+		{
+			std::cout << span.longestSpan() << '\n';
+		}
+		catch (std::exception & e)
+		{
+			std::cout << e.what() << std::endl;
+		}
+		try
+		{
+			std::cout << span.shortestSpan() << '\n';
+		}
+		catch (std::exception & e)
+		{
+			std::cout << e.what() << std::endl;
+		}
 	}
 	return 0;
 }
