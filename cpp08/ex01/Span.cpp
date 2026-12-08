@@ -48,7 +48,7 @@ void Span::addNumber(const int N)
 int Span::shortestSpan(void)
 {
 	if (this->_spans.size() <= 1)
-		throw (NoSpanFoundException())
+		throw (NoSpanFoundException());
 
 	std::vector<int> temp = this->_spans;
 	sort(temp.begin(), temp.end());
@@ -74,7 +74,7 @@ int Span::shortestSpan(void)
 int Span::longestSpan(void)
 {
 	if (this->_spans.size() <= 1)
-		throw (NoSpanFoundException()) 
+		throw (NoSpanFoundException()); 
 
 	int longest = this->_spans[0];
 	int shortest = this->_spans[0];
