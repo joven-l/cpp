@@ -11,11 +11,11 @@ class MutantStack : public std::stack<T>
 public:
 	typedef typename std::deque<T>::iterator iterator;
 
-	typename std::stack<T>::container_type::iterator begin()
+	iterator begin()
 	{
 		return (this->c.begin());
 	}
-	typename std::stack<T>::container_type::iterator end()
+	iterator end()
 	{
 		return (this->c.end());
 	}
