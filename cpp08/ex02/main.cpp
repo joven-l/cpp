@@ -1,5 +1,6 @@
 #include <iostream>
 #include "MutantStack.hpp"
+#include <list>
 
 int main()
 {
@@ -24,5 +25,29 @@ int main()
         ++it;
     }
     std::stack<int> s(mstack);
+    std::cout << "list tests" << '\n';
+    {
+        std::list<int> lst;
+        lst.push_back(5);
+        lst.push_back(17);
+        std::cout << lst.back() << std::endl;
+        lst.pop_back();
+        std::cout << lst.size() << std::endl;
+        lst.push_back(3);
+        lst.push_back(5);
+        lst.push_back(737);
+        //[...]
+        lst.push_back(0);
+        std::list<int>::iterator it = lst.begin();
+        std::list<int>::iterator ite = lst.end();
+        ++it;
+        --it;
+        while (it != ite)
+        {
+            std::cout << *it << std::endl;
+            ++it;
+        }
+    std::list<int> s(lst);
+    }
     return 0;
 }
