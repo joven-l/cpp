@@ -24,6 +24,14 @@ public:
 				return ("could not open file.");
 			};
 	};
+	class CouldNotOpenFileException : public std::exception
+	{
+		public:
+			virtual const char* what() const throw()
+			{
+				return ("could not open file.");
+			};
+	};
 };
 
 #endif
