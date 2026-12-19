@@ -1,6 +1,8 @@
 #include "BitcoinExchange.hpp"
 #include <iostream>
 #include <fstream>
+#include <climits>
+#include <cstdlib>
 
 BitcoinExchange::BitcoinExchange(void)
 {
@@ -37,7 +39,7 @@ void BitcoinExchange::read_data(std::string file_name)
 
 	std::string str;
 	std::string delimiter = ",";
-	int delimiter_pos;
+	std::string::size_type delimiter_pos;
 	std::string date;
 	std::string value;
 
@@ -68,7 +70,7 @@ void BitcoinExchange::read_input(std::string file_name)
 
 	std::string str;
 	std::string delimiter = "|";
-	int delimiter_pos;
+	std::string::size_type delimiter_pos;
 	std::string date;
 	std::string value;
 
@@ -76,12 +78,50 @@ void BitcoinExchange::read_input(std::string file_name)
 	while (std::getline(file, str))
 	{
 		delimiter_pos = str.find(delimiter);
-		if (delimiter_pos == string::npos)
+		if (delimiter_pos == std::string::npos)
 		{
 			std::cout << "Error: bad input => " << str << '\n';
 			continue ;
 		}
 		date = str.substr(0, delimiter_pos);
+		date.erase(date.find_last_not_of(" ") + 1);
 		value = str.substr(delimiter_pos + delimiter.length());
+		value.erase(0, value.find_first_not_of(" "));
+		if (validate_num(value) == false)
+		{
+			std::cout << "Error: not a positive number." << '\n';
+			continue ;
+		}
+		if (value.length() > 20 || std::strtod(value) > INT_MAX)
+		{
+			std::cout << "Error: too large a number." << '\n';
+			continue ;
+		}
 	}
+}
+
+
+int BitcoinExchange::validate_num(std::string input)
+{
+	int i = 0;
+	int dot_count = 0;
+
+	if (input.empty())
+		return (false);
+	if (input[0] == '.' || input[input.length() - 1] == '.')
+		return (false);
+	while (i < (int)input.length())
+	{
+		if (std::isdigit(input[i]) == false && input[i] != '.')
+		{
+			std::cout << input << '\n';
+			return (false);
+		}
+		if (input[i] == '.')
+			dot_count++;
+		if (dot_count > 1)
+			return (false);
+		i++;
+	}
+	return (true);
 }

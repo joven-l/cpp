@@ -15,15 +15,8 @@ public:
 	~BitcoinExchange(void);
 
 	void read_data(std::string file_name);
-
-	class CouldNotOpenFileException : public std::exception
-	{
-		public:
-			virtual const char* what() const throw()
-			{
-				return ("could not open file.");
-			};
-	};
+	void read_input(std::string file_name);
+	int validate_num(std::string input);
 	class CouldNotOpenFileException : public std::exception
 	{
 		public:

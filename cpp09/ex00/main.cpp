@@ -10,9 +10,9 @@ int main(int argc, char **argv)
 	try
 	{
 		btc.read_data("data.csv");
-		// if (agrv[1] == NULL)
-		// 	throw (CouldNotOpenFileException());
-		// btc.read_input(argv[1]);
+		if (argv[1] == NULL)
+			throw (BitcoinExchange::CouldNotOpenFileException());
+		btc.read_input(argv[1]);
 
 	}
 	catch (std::exception & e)
