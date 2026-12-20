@@ -5,13 +5,17 @@ int main(int argc, char **argv)
 {
 	BitcoinExchange btc;
 
-	(void) argc;
-	(void) argv;
+	if (argc != 2)
+	{
+		if (argv[1] == NULL)
+			std::cout << "Error: could not open file." << '\n';
+		else
+			std::cout << "Error: Invalid arguments" << '\n';
+		return (0);
+	}
 	try
 	{
 		btc.read_data("data.csv");
-		if (argv[1] == NULL)
-			throw (BitcoinExchange::CouldNotOpenFileException());
 		btc.read_input(argv[1]);
 
 	}
