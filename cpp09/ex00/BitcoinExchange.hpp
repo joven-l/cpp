@@ -8,6 +8,9 @@ class BitcoinExchange
 {
 private:
 	std::map <std::string, std::string> _map;
+	int validate_num(std::string input);
+	int validate_date(std::string input);
+	void print_values(std::string date, double value);
 public:
 	BitcoinExchange(void);
 	BitcoinExchange(const BitcoinExchange &param);
@@ -16,7 +19,6 @@ public:
 
 	void read_data(std::string file_name);
 	void read_input(std::string file_name);
-	int validate_num(std::string input);
 	class CouldNotOpenFileException : public std::exception
 	{
 		public:

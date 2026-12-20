@@ -3,6 +3,7 @@
 #include <fstream>
 #include <climits>
 #include <cstdlib>
+#include <iomanip>
 
 BitcoinExchange::BitcoinExchange(void)
 {
@@ -87,19 +88,34 @@ void BitcoinExchange::read_input(std::string file_name)
 		date.erase(date.find_last_not_of(" ") + 1);
 		value = str.substr(delimiter_pos + delimiter.length());
 		value.erase(0, value.find_first_not_of(" "));
+		if (validate_date(date) == false)
+		{
+			std::cout << "Error: bad input => " << date << '\n';
+			continue ;
+		}
 		if (validate_num(value) == false)
 		{
 			std::cout << "Error: not a positive number." << '\n';
 			continue ;
 		}
-		if (value.length() > 20 || std::strtod(value) > INT_MAX)
+		if (value.length() > 20 || std::atof(value.c_str()) > INT_MAX)
 		{
 			std::cout << "Error: too large a number." << '\n';
 			continue ;
 		}
+		this->print_values(date, std::atof(value.c_str()));
 	}
 }
 
+void BitcoinExchange::print_values(std::string date, double value)
+{
+	std::map<std::string, std::string>::iterator it = this->_map.upper_bound(date);
+	if (it != this->_map.begin())
+		it--;
+	std::cout << date << " => " << value << " = "
+		<< std::atof(it->second.c_str()) * value << '\n' 
+			<< std::setprecision(15);
+}
 
 int BitcoinExchange::validate_num(std::string input)
 {
@@ -114,7 +130,6 @@ int BitcoinExchange::validate_num(std::string input)
 	{
 		if (std::isdigit(input[i]) == false && input[i] != '.')
 		{
-			std::cout << input << '\n';
 			return (false);
 		}
 		if (input[i] == '.')
@@ -123,5 +138,43 @@ int BitcoinExchange::validate_num(std::string input)
 			return (false);
 		i++;
 	}
+	return (true);
+}
+
+int BitcoinExchange::validate_date(std::string input)
+{
+	if (input.length() == 0)
+		return (false);
+	if (input.length() > 10)
+		return (false);
+
+	if (std::isdigit(input[0]) == false || 
+		std::isdigit(input[1]) == false || 
+		std::isdigit(input[2]) == false || 
+		std::isdigit(input[3]) == false)
+		return (false);
+
+	if (input[4] != '-')
+		return (false);
+
+	if (std::isdigit(input[5]) == false || 
+		std::isdigit(input[6]) == false)
+		return (false);
+	if (input[5] > '1')
+		return (false);
+	if (input[5] == '1' && input[6] > '2')
+		return (false);
+	
+	if (input[7] != '-')
+		return (false);
+
+	if (std::isdigit(input[8]) == false || 
+		std::isdigit(input[9]) == false)
+		return (false);
+	if (input[8] > '3')
+		return (false);
+	if (input[8] == '3' && input[9] > '1')
+		return (false);
+
 	return (true);
 }
