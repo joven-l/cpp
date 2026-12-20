@@ -52,13 +52,6 @@ void BitcoinExchange::read_data(std::string file_name)
 		value = str.substr(delimiter_pos + delimiter.length());
 		this->_map[date] = value;
 	}
-	// std::map<std::string, std::string>::iterator it = this->_map.begin();
-	// while (it != this->_map.end())
-	// {
-	// 	std::cout << it->first << std::endl;
-    // 	std::cout << it->second << std::endl;
-    // 	it++;
-	// }
 	return ;
 }
 
