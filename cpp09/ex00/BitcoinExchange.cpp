@@ -13,14 +13,14 @@ BitcoinExchange::BitcoinExchange(void)
 
 BitcoinExchange::BitcoinExchange(const BitcoinExchange &param)
 {
-	(void) param;
+	this->_map = param._map;
 	// std::cout << "BitcoinExchange Copy Constructor called" << std::endl;
 	return ;
 }
 
 BitcoinExchange &BitcoinExchange::operator=(const BitcoinExchange &param)
 {
-	(void) param;
+	this->_map = param._map;
 	// std::cout << "BitcoinExchange Copy assignment operator called called" << std::endl;
 	return (*this);
 }
