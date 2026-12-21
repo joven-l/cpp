@@ -11,7 +11,7 @@ int main(int argc, char **argv)
 			std::cout << "Error: could not open file." << '\n';
 		else
 			std::cout << "Error: Invalid arguments" << '\n';
-		return (0);
+		return (1);
 	}
 	try
 	{
@@ -23,6 +23,7 @@ int main(int argc, char **argv)
 	{
 		std::cout << "Error: ";
 		std::cout << e.what() << std::endl;
+		return (1);
 	}
 	return (0);
 }
