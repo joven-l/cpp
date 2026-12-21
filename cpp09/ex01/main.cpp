@@ -11,21 +11,22 @@ int is_operator(char c)
 
 int	iterate(std::string input)
 {
+	RPN rpn;
 	int i = 0;
-	while (i < input.length())
+	while (i < (int)input.length())
 	{
-		if (std::isspace(input[i]) == true)
+		if (input[i] == ' ')
 		{
 			i++;
 			continue ;
 		}
-		if (std::isdigit(input[i] == true)
+		if (std::isdigit(input[i]) == true)
 		{
-			add_numbers(input[i]);
+			rpn.add_number(input[i] - '0');
 		}
-		else if (is_operator(input[i] == true)
+		else if (is_operator(input[i]) == true)
 		{
-			if (add_operator(input[i]) == false)
+			if (rpn.add_operator(input[i]) == false)
 				return (1);
 		}
 		else
@@ -35,6 +36,7 @@ int	iterate(std::string input)
 		}
 		i++;
 	}
+	std::cout << rpn.return_top() << '\n';
 	return (0);
 }
 
