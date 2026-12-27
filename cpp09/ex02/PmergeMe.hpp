@@ -6,14 +6,12 @@
 class PmergeMe
 {
 private:
-	std::vector<int> final;
+	std::vector<int> _main;
 public:
 	PmergeMe(void);
 	PmergeMe(const PmergeMe &param);
 	PmergeMe &operator=(const PmergeMe &param);
 	~PmergeMe(void);
-
-	std::pair<int, int> create_pair(int num1, int num2);
 };
 
 #endif
