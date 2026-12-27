@@ -1,11 +1,11 @@
-NAME = RPN
+NAME = PmergeMe
 # CC=g++
 # CFLAGS=-Wall -Wextra -Werror -g -std=c++98
 CC=c++
 CFLAGS=-Wall -Wextra -Werror -std=c++98
 SOURCES	= \
 main.cpp \
-RPN.cpp
+PmergeMe.cpp
 all: $(NAME)
 
 OBJECTS = $(SOURCES:.cpp=.o)

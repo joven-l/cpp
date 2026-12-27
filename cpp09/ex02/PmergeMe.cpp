@@ -1,5 +1,6 @@
 #include "PmergeMe.hpp"
 #include <iostream>
+#include <cstdlib>
 
 PmergeMe::PmergeMe(void)
 {
@@ -27,23 +28,73 @@ PmergeMe::~PmergeMe(void)
 	return ;
 }
 
-void Pmergeme::sort(int pair_size)
+void PmergeMe::argv_to_vec(char **argv)
+{
+	int i = 0;
+	while (argv[i] != NULL)
+	{
+		this->_main.push_back(std::atoi(argv[i]));
+		i++;
+	}
+}
+
+void PmergeMe::sort(int pair_size)
 {
 	int i = 0;
 	int j = pair_size;
 
-	if (input.size() == 0 || pair_size > this->_main.size() / 2)
+	this->print_vec();
+	if (pair_size > (int)this->_main.size() / 2)
 		return ;
-	while (i < this->_main.size())
+	while (i < (int)this->_main.size())
 	{
-		i+= pair_size - 1;
-		j+= pair_size - 1;
-		if (j > this->_main.size())
-			break ;
-		if (this->_main[i] > this->_main[j])
+		if (j + pair_size > (int)this->_main.size())
+			return ;
+		if (this->_main[i + pair_size - 1] 
+				> this->_main[j + pair_size - 1])
 		{
-			
+			std::swap_ranges(this->_main.begin() + i, 
+					this->_main.begin() + i + pair_size, 
+					this->_main.begin() + j);
 		}
+		i += pair_size * 2;
+		j += pair_size * 2;
 	}
 	this->sort(pair_size * 2);
+	if (pair_size * 2 >= (int)this->_main.size())
+		return ;
+	std::vector<int> pend;
+	i = pair_size * 2;
+	while (i < (int)this->_main.size())
+	{
+		j = 0;
+		while (j < pair_size)
+		{
+			pend.push_back(this->_main[i]);
+			this->_main.erase(this->_main.begin() + i);
+			j++;
+		}
+		i+= pair_size;
+	}
+	i = 0;
+	std::cout << "pend: " << '\n';
+	while (i < (int)pend.size())
+	{
+		std::cout << pend[i] << ' ';
+		i++;
+	}
+	std::cout << '\n';
+	std::cout << "vec: " << '\n';
+	this->print_vec();
+}
+
+void PmergeMe::print_vec(void)
+{
+	int i = 0;
+	while (i < (int)this->_main.size())
+	{
+		std::cout << this->_main[i] << ' ';
+		i++;
+	}
+	std::cout << '\n';
 }

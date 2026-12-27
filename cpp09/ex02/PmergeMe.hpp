@@ -2,6 +2,7 @@
 # define PMERGEME_HPP
 
 #include <vector>
+#include <algorithm>
 
 class PmergeMe
 {
@@ -12,6 +13,10 @@ public:
 	PmergeMe(const PmergeMe &param);
 	PmergeMe &operator=(const PmergeMe &param);
 	~PmergeMe(void);
+
+	void argv_to_vec(char **argv);
+	void sort(int pair_size);
+	void print_vec(void);
 };
 
 #endif
