@@ -61,6 +61,11 @@ double RPN::do_math(double num1, double num2, char op)
 	return (0);
 }
 
+double RPN::return_size(void)
+{
+	return (this->_numbers.size());
+}
+
 double RPN::return_top(void)
 {
 	return (this->_numbers.top());

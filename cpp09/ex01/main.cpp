@@ -36,7 +36,13 @@ int	iterate(std::string input)
 		}
 		i++;
 	}
-	std::cout << rpn.return_top() << '\n';
+	if (rpn.return_size() == 1)
+		std::cout << rpn.return_top() << '\n';
+	else
+	{
+		std::cout << "Error: additional number." << '\n';
+		return (1);
+	}
 	return (0);
 }
 

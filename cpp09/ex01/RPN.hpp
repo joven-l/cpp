@@ -16,6 +16,8 @@ public:
 	void add_number(int num);
 	int add_operator(char op);
 	double do_math(double num1, double num2, char op);
+
+	double return_size(void);
 	double return_top(void);
 
 };
