@@ -22,10 +22,7 @@ public:
 	class CouldNotOpenFileException : public std::exception
 	{
 		public:
-			virtual const char* what() const throw()
-			{
-				return ("could not open file.");
-			};
+			virtual const char* what() const throw();
 	};
 };
 

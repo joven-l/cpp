@@ -171,3 +171,8 @@ int BitcoinExchange::validate_date(std::string input)
 
 	return (true);
 }
+
+const char* BitcoinExchange::CouldNotOpenFileException::what() const throw()
+{
+	return ("could not open file.");
+}
