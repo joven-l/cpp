@@ -4,6 +4,12 @@
 #include <vector>
 #include <algorithm>
 
+struct Group
+{
+	int highest;
+	std::vector<int> num;
+};
+
 class PmergeMe
 {
 private:
@@ -18,6 +24,13 @@ public:
 	void sort(int pair_size);
 	void print_vec(void);
 
+	std::vector<Group> create_group(int pair_size);
+	void swap_groups(int pair_size);
+	void print_group(std::vector<Group> param);
+
+	// int binary_search(int num, int start, int end);
+	// int get_jacobsthal_index(int i);
+	// int generate_jacobsthal(int n);
 };
 
 #endif
