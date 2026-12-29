@@ -17,6 +17,7 @@ public:
 	void argv_to_vec(char **argv);
 	void sort(int pair_size);
 	void print_vec(void);
+
 };
 
 #endif
