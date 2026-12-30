@@ -28,9 +28,10 @@ public:
 	void swap_groups(int pair_size);
 	void print_group(std::vector<Group> param);
 
-	// int binary_search(int num, int start, int end);
-	// int get_jacobsthal_index(int i);
-	// int generate_jacobsthal(int n);
+	int binary_search(int num, int start, int end, std::vector<Group> &main);
+	int get_jacobsthal_index(int i);
+	int generate_jacobsthal(int n);
+	void create_main(std::vector<Group> main);
 };
 
 #endif

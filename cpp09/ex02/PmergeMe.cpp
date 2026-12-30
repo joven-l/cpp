@@ -44,7 +44,7 @@ std::vector<Group> PmergeMe::create_group(int pair_size)
 	int i = 0;
 	int	j;
 
-	while (i + pair_size < (int)this->_main.size())
+	while (i + pair_size <= (int)this->_main.size())
 	{
 		Group group;
 		j = 0;
@@ -59,6 +59,24 @@ std::vector<Group> PmergeMe::create_group(int pair_size)
 		i += pair_size;
 	}
 	return (res);
+}
+
+void PmergeMe::create_main(std::vector<Group> main)
+{
+	int i = 0;
+	int	j;
+
+	this->_main.clear();
+	while (i < (int)main.size())
+	{
+		j = 0;
+		while (j < (int)main[i].num.size())
+		{
+			this->_main.push_back(main[i].num[j]);
+			j++;
+		}
+		i++;
+	}
 }
 
 void PmergeMe::swap_groups(int pair_size)
@@ -95,8 +113,8 @@ void PmergeMe::sort(int pair_size)
 	std::vector<Group> main = this->create_group(pair_size);
 	std::vector<Group> pend;
 	Group straggler;
-	int is_odd = 0;
 
+	int is_odd = 0;
 	int i = 2;
 	if (main.size() % 2 != 0)
 	{
@@ -111,71 +129,124 @@ void PmergeMe::sort(int pair_size)
 		i += 1;
 	}
 	if (is_odd == 1)
+	{
+		std::cout << "stragler: " << straggler.highest << '\n';
 		pend.push_back(straggler);
-	print_group(pend);
-	print_group(main);
+	}
+	i = 0;
+	int inserted = 0;
+	int	index;
+	int insert_pos;
+	std::cout << "pair size: " << pair_size << '\n';
+	while (1)
+	{
+		std::cout << "i: " << i << '\n';
+		index = get_jacobsthal_index(i);
+		std::cout << "index: " << index << '\n';
+		if (index >= (int)pend.size())
+		{
+			std::cout << "breaked" << '\n';
+			std::cout << "pend size: " << pend.size() << '\n';
+			break ;
+		}
+		insert_pos = binary_search(pend[index].highest, 0
+				, main.size() - pend.size() + index, main);
+		std::cout << "insert pos: " << insert_pos << '\n';
+		main.insert(main.begin() + insert_pos, pend[index]);
+		inserted++;
+		i++;
+	}
+	int stopping_point = index;
+	while (1)
+	{
+		i++;
+		std::cout << "i: " << i << '\n';
+		index = get_jacobsthal_index(i);
+		std::cout << "index: " << index << '\n';
+		if (index > stopping_point)
+		{
+			std::cout << "breaked2" << '\n';
+			break ;
+		}
+		if (index >= (int)pend.size())
+			continue ;
+		insert_pos = binary_search(pend[index].highest, 0
+				, main.size() - pend.size() + index, main);
+		std::cout << "pend: ";
+		print_group(pend);
+		std::cout << "pend2: " << pend[index].num[0] << '\n';
+		std::cout << "index: " << index << '\n';
+		std::cout << "insert_pos: " << insert_pos << '\n';
+		main.insert(main.begin() + insert_pos, pend[index]);
+		// std::cout << pend[index].highest << '\n';
+		inserted++;
+	}
+	// std::cout << "pair size: " << pair_size << '\n';
+	// std::cout << "main: ";
+	// print_group(main);
+	create_main(main);
 }
 
-// int PmergeMe::binary_search(int num, int start, int end)
-// {
-// 	int mid;
-// 	while (start < end)
-// 	{
-// 		mid = (start + end) / 2;
-// 		if (this->_main[(mid * pair_size) - 1] > num)
-// 		{
-// 			end = mid;
-// 		}
-// 		else
-// 		{
-// 			start = mid + 1;
-// 		}
-// 	}
-// 	return (start * pair_size);
-// }
+int PmergeMe::binary_search(int num, int start, int end, std::vector<Group> &main)
+{
+	int mid;
+	while (start < end)
+	{
+		mid = (start + end) / 2;
+		if (main[mid].highest > num)
+		{
+			end = mid;
+		}
+		else
+		{
+			start = mid + 1;
+		}
+	}
+	return (start);
+}
 
 // get index of the next number to be inserted
 // 3,2,5,4,11,10 etc
 // return value offset by -1 cause b1 already in main
-// int PmergeMe::get_jacobsthal_index(int i)
-// {
-// 	int	minus = 0;
-// 	int jacobsthal_idx = 1;
-// 	int jacobsthal = generate_jacobsthal(jacobsthal_idx);
-// 	int jacobsthal_prev = generate_jacobsthal(jacobsthal_idx - 1);
+int PmergeMe::get_jacobsthal_index(int i)
+{
+	int	minus = 0;
+	int jacobsthal_idx = 1;
+	int jacobsthal = generate_jacobsthal(jacobsthal_idx);
+	int jacobsthal_prev = generate_jacobsthal(jacobsthal_idx - 1);
 
-// 	while (i > 0)
-// 	{
-// 		minus++;
-// 		i--;
-// 		if (jacobsthal - minus == jacobsthal_prev)
-// 		{
-// 			jacobsthal_idx++;
-// 			jacobsthal = generate_jacobsthal(jacobsthal_idx);
-// 			jacobsthal_prev = generate_jacobsthal(jacobsthal_idx - 1);
-// 			minus = 0;
-// 		}
-// 	}
-// 	return (jacobsthal - minus - 1);
-// }
+	while (i > 0)
+	{
+		minus++;
+		i--;
+		if (jacobsthal - minus == jacobsthal_prev)
+		{
+			jacobsthal_idx++;
+			jacobsthal = generate_jacobsthal(jacobsthal_idx);
+			jacobsthal_prev = generate_jacobsthal(jacobsthal_idx - 1);
+			minus = 0;
+		}
+	}
+	return (jacobsthal - minus - 2);
+}
 
-// // n = 0 is 1
-// // n = 1 is 3
-// int PmergeMe::generate_jacobsthal(int n)
-// {
-// 	int curr = 1;
-// 	int prev = 1;
-// 	int next;
+// n = 0 is 1
+// n = 1 is 3
+int PmergeMe::generate_jacobsthal(int n)
+{
+	int curr = 1;
+	int prev = 1;
+	int next;
 
-// 	while (n > 0)
-// 	{
-// 		next = curr + (prev * 2);
-// 		prev = curr;
-// 		curr = next;
-// 		n--;
-// 	}
-// 	return (curr);
-// }
+	while (n > 0)
+	{
+		next = curr + (prev * 2);
+		prev = curr;
+		curr = next;
+		n--;
+	}
+	return (curr);
+}
 
 void PmergeMe::print_vec(void)
 {
