@@ -110,6 +110,23 @@ void PmergeMe::sort(int pair_size)
 
 	if (pair_size * 2 >= (int)this->_main.size())
 		return ;
+	std::vector<int> stragglers;
+	if (this->_main.size() % pair_size != 0)
+	{
+		int i = this->_main.size() - this->_main.size() % pair_size;
+		while (i < (int)this->_main.size())
+		{
+			stragglers.push_back(this->_main[i]);
+			i++;
+		}
+	}
+	this->insertion_phase(pair_size);
+	this->_main.insert(this->_main.end(), 
+		stragglers.begin(), stragglers.end());
+}
+
+void PmergeMe::insertion_phase(int pair_size)
+{
 	std::vector<Group> main = this->create_group(pair_size);
 	std::vector<Group> pend;
 	Group straggler;
@@ -137,49 +154,26 @@ void PmergeMe::sort(int pair_size)
 	int inserted = 0;
 	int	index;
 	int insert_pos;
-	std::cout << "pair size: " << pair_size << '\n';
-	while (1)
+	std::cout << "start insertion phase with pair size:" << pair_size << '\n';
+	std::cout << "main: ";
+	print_group(main);
+	std::cout << "pend: ";
+	print_group(pend);
+	while (inserted < (int)pend.size())
 	{
-		std::cout << "i: " << i << '\n';
 		index = get_jacobsthal_index(i);
-		std::cout << "index: " << index << '\n';
-		if (index >= (int)pend.size())
+		if (index < (int)pend.size())
 		{
-			std::cout << "breaked" << '\n';
-			std::cout << "pend size: " << pend.size() << '\n';
-			break ;
+			std::cout << "jacobsthal index: " << index << '\n';
+			std::cout << "number to insert: " << pend[index].highest << '\n';
+			std::cout << "binary_search end: "<< main.size() - pend.size() + index + 1 << '\n';
+			insert_pos = binary_search(pend[index].highest, 0
+				, main.size() - pend.size() + index + 1, main);
+			main.insert(main.begin() + insert_pos, pend[index]);
+			inserted++;
+			std::cout << "insert_pos: " << insert_pos << '\n';
 		}
-		insert_pos = binary_search(pend[index].highest, 0
-				, main.size() - pend.size() + index, main);
-		std::cout << "insert pos: " << insert_pos << '\n';
-		main.insert(main.begin() + insert_pos, pend[index]);
-		inserted++;
 		i++;
-	}
-	int stopping_point = index;
-	while (1)
-	{
-		i++;
-		std::cout << "i: " << i << '\n';
-		index = get_jacobsthal_index(i);
-		std::cout << "index: " << index << '\n';
-		if (index > stopping_point)
-		{
-			std::cout << "breaked2" << '\n';
-			break ;
-		}
-		if (index >= (int)pend.size())
-			continue ;
-		insert_pos = binary_search(pend[index].highest, 0
-				, main.size() - pend.size() + index, main);
-		std::cout << "pend: ";
-		print_group(pend);
-		std::cout << "pend2: " << pend[index].num[0] << '\n';
-		std::cout << "index: " << index << '\n';
-		std::cout << "insert_pos: " << insert_pos << '\n';
-		main.insert(main.begin() + insert_pos, pend[index]);
-		// std::cout << pend[index].highest << '\n';
-		inserted++;
 	}
 	// std::cout << "pair size: " << pair_size << '\n';
 	// std::cout << "main: ";
@@ -193,6 +187,11 @@ int PmergeMe::binary_search(int num, int start, int end, std::vector<Group> &mai
 	while (start < end)
 	{
 		mid = (start + end) / 2;
+		std::cout << "start: " << start << std::endl;
+		std::cout << "end: " << end << std::endl;
+		std::cout << "mid: " << mid << std::endl;
+		std::cout << "highest: " << main[mid].highest << std::endl;
+		std::cout << "num: " << num << std::endl;
 		if (main[mid].highest > num)
 		{
 			end = mid;

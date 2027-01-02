@@ -22,6 +22,7 @@ public:
 
 	void argv_to_vec(char **argv);
 	void sort(int pair_size);
+	void insertion_phase(int pair_size);
 	void print_vec(void);
 
 	std::vector<Group> create_group(int pair_size);
